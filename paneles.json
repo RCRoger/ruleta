@@ -1,0 +1,47 @@
+[
+  { "pista": "VIDA DIARIA", "panel": "HE PERDIDO LAS LLAVES OTRA VEZ" },
+  { "pista": "VIDA DIARIA", "panel": "SE ME HA QUEMADO LA TOSTADA" },
+  { "pista": "VIDA DIARIA", "panel": "HE LLEGADO TARDE POR DORMIRME" },
+  { "pista": "VIDA DIARIA", "panel": "ME HE DEJADO EL MOVIL EN CASA" },
+  { "pista": "VIDA DIARIA", "panel": "HE OLVIDADO SACAR LA BASURA" },
+  { "pista": "VIDA DIARIA", "panel": "SE HA IDO LA LUZ DE GOLPE" },
+  { "pista": "VIDA DIARIA", "panel": "HE MOJADO TODO EL BAÑO" },
+  { "pista": "VIDA DIARIA", "panel": "SE ME HA CAIDO EL CAFE" },
+
+  { "pista": "COMIDA", "panel": "HE PREPARADO TORTILLA DE PATATAS" },
+  { "pista": "COMIDA", "panel": "SE HA QUEMADO LA PAELLA" },
+  { "pista": "COMIDA", "panel": "HE COCINADO CROQUETAS CASERAS" },
+  { "pista": "COMIDA", "panel": "ME HE COMIDO EL ULTIMO HELADO" },
+  { "pista": "COMIDA", "panel": "HE PEDIDO PIZZA PARA CENAR" },
+  { "pista": "COMIDA", "panel": "SE HA DERRAMADO LA SALSA" },
+  { "pista": "COMIDA", "panel": "HE HORNEADO UN POLLO ENTERO" },
+  { "pista": "COMIDA", "panel": "ME HE PASADO CON EL PICANTE" },
+
+  { "pista": "TRABAJO", "panel": "HE LLEGADO TARDE A LA REUNION" },
+  { "pista": "TRABAJO", "panel": "SE HA BLOQUEADO EL ORDENADOR" },
+  { "pista": "TRABAJO", "panel": "HE ENVIADO EL CORREO EQUIVOCADO" },
+  { "pista": "TRABAJO", "panel": "ME HAN CAMBIADO EL HORARIO" },
+  { "pista": "TRABAJO", "panel": "HE TERMINADO ANTES DE TIEMPO" },
+  { "pista": "TRABAJO", "panel": "SE HA BORRADO EL INFORME" },
+
+  { "pista": "TECNOLOGIA", "panel": "SE HA QUEDADO SIN BATERIA" },
+  { "pista": "TECNOLOGIA", "panel": "HE REINICIADO EL ROUTER" },
+  { "pista": "TECNOLOGIA", "panel": "NO ME FUNCIONA EL WIFI" },
+  { "pista": "TECNOLOGIA", "panel": "HE OLVIDADO LA CONTRASENA" },
+  { "pista": "TECNOLOGIA", "panel": "SE HA COLGADO LA TELE" },
+  { "pista": "TECNOLOGIA", "panel": "HE BORRADO LAS FOTOS" },
+
+  { "pista": "OCIO", "panel": "HE RESERVADO MESA PARA DOS" },
+  { "pista": "OCIO", "panel": "SE HA CANCELADO EL CONCIERTO" },
+  { "pista": "OCIO", "panel": "HE GANADO EN LA BOLERA" },
+  { "pista": "OCIO", "panel": "ME HE QUEDADO SIN ENTRADAS" },
+  { "pista": "OCIO", "panel": "HE VISTO UNA PELICULA MALISIMA" },
+  { "pista": "OCIO", "panel": "SE HA ALARGADO LA FIESTA" },
+
+  { "pista": "EXPRESIONES", "panel": "YA SALGO DE CASA" },
+  { "pista": "EXPRESIONES", "panel": "NO TARDO NADA" },
+  { "pista": "EXPRESIONES", "panel": "ESTOY DE CAMINO" },
+  { "pista": "EXPRESIONES", "panel": "MANANA EMPIEZO LA DIETA" },
+  { "pista": "EXPRESIONES", "panel": "TE LLAMO LUEGO" },
+  { "pista": "EXPRESIONES", "panel": "NOS VAMOS YA MISMO" }
+]
