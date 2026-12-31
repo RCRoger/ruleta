@@ -1,22 +1,36 @@
-# La ruleta de la suerte
+# La ruleta de la sort
 
-Juego de paneles para dirigir una partida: selecciona una pista, descubre letras, gira la ruleta y controla el tiempo y los marcadores. Las puntuaciones se ajustan manualmente, también en caso de quiebra.
+Joc de taulers per dirigir una partida: selecciona una pista, descobreix lletres, gira la ruleta i controla el temps i els marcadors.
 
-Los paneles se leen de `paneles.json`, con una lista de objetos que contienen `pista` y `panel`. Es necesario servir la aplicación por HTTP; abrir el archivo directamente no permite cargar el JSON.
+Els taulers es llegeixen de `paneles.json`, una llista d'objectes amb `pista` i `panel`. Cal servir l'aplicació per HTTP; si s'obre el fitxer directament, no es pot carregar el JSON.
 
-## Ejecutar
+## Com s'hi juga
+
+En descobrir una consonant, el multiplicador passa al nombre d'aparicions. Si no hi és, torna a ×1; les vocals no el canvien. Els botons de cada jugador sumen el seu import multiplicat pel valor actual. La compra manual d'una vocal costa 50 € i la fallida només afecta el jugador seleccionat.
+
+Pots carregar un tauler aleatori i triar entre un i sis jugadors. En reduir el nombre de jugadors, els noms i punts ocults es conserven fins que es tornen a mostrar.
+
+## Vista de presentador
+
+Obre «Vista de presentador» en una pestanya separada per veure la solució. En el mateix navegador, la vista segueix el tauler carregat al joc. En un altre dispositiu, obre `presentador.html` i selecciona el mateix número de tauler manualment; tots dos dispositius han de fer servir els mateixos taulers.
+
+Comparteix **només la pestanya del joc**, mai tota la pantalla ni la pestanya de presentador. Aquesta separació evita mostrar la resposta a la televisió, però no protegeix el contingut: qualsevol persona amb accés a l'aplicació pot consultar els taulers.
+
+Per fer servir un mòbil a la mateixa xarxa, inicia el contenidor com s'indica a continuació i obre `http://ADREÇA_LOCAL_DE_L_ORDINADOR:8080/presentador.html` al mòbil. Cal que la xarxa i el tallafoc permetin la connexió. L'adreça `localhost` del mòbil no apunta a l'ordinador.
+
+## Execució
 
 ```sh
 docker build -t ruleta .
 docker run --rm -p 8080:80 ruleta
 ```
 
-Abre `http://localhost:8080`. También puedes usar `python -m http.server 8080` desde esta carpeta. La URL anterior de `ruleta_suerte_panel.html` redirige al juego.
+Obre `http://localhost:8080`. També pots fer servir `python -m http.server 8080` des d'aquesta carpeta. L'adreça anterior `ruleta_suerte_panel.html` redirigeix al joc.
 
-## Comprobar
+## Comprovació
 
-Con Node.js 22: `node --test tests/game.test.js`.
+Amb Node.js 22: `node --test tests/*.test.js`.
 
-## Imagen publicada
+## Imatge publicada
 
-GitHub Actions construye la imagen en cada push y pull request. En la rama predeterminada también la publica en `ghcr.io/rcroger/ruleta:latest`, además de una etiqueta con el SHA del commit. La visibilidad del paquete se configura en GitHub Packages.
+GitHub Actions construeix la imatge a cada push i pull request. A la branca predeterminada també la publica a `ghcr.io/rcroger/ruleta:latest`, a més d'una etiqueta amb el SHA del commit. La visibilitat del paquet es configura a GitHub Packages.

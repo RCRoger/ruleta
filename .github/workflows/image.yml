@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: "22"
       - name: Test game logic
-        run: node --test tests/game.test.js
+        run: node --test tests/*.test.js
       - name: Set image name
         id: image
         shell: bash

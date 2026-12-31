@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b45">
+  <title>Vista de presentador | La ruleta de la sort</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="presentador.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>La ruleta <small>de la sort</small></span></a>
+    <span class="live">Vista de presentador</span>
+  </header>
+  <main class="presenter">
+    <p class="eyebrow">Vista de presentador</p>
+    <h1>La solució del tauler</h1>
+    <p class="presenter-warning">No comparteixis aquesta pestanya ni tota la pantalla amb els jugadors.</p>
+    <section class="presenter-card" aria-labelledby="presenter-heading">
+      <h2 id="presenter-heading">Consulta la solució</h2>
+      <p>En aquest navegador se sincronitza amb el joc. En un altre dispositiu, tria el mateix número de tauler.</p>
+      <label for="presenter-preset">Número i pista del tauler</label>
+      <select id="presenter-preset" disabled><option value="">S'estan carregant els taulers…</option></select>
+      <p id="presenter-status" class="help" role="status" aria-live="polite">Espera que es carreguin els taulers.</p>
+      <div class="presenter-solution">
+        <span>Pista</span>
+        <strong id="presenter-category">Encara no s'ha triat cap tauler</strong>
+        <span>Solució</span>
+        <p id="presenter-answer">Selecciona un tauler per veure'n la solució.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

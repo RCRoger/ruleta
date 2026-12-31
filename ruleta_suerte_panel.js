@@ -5,7 +5,9 @@ const state = {
   phrase: "",
   revealed: [],
   used: [],
-  scores: [0, 0, 0],
+  scores: [0, 0, 0, 0, 0, 0],
+  multiplier: 1,
+  selectionRevision: 0,
   round: 1,
   final: false,
   countdown: null,
@@ -31,7 +33,7 @@ function playTone(success) {
     oscillator.start();
     oscillator.stop(audio.currentTime + 0.2);
   } catch (error) {
-    console.warn("No se ha podido reproducir el sonido:", error);
+    console.warn("No s'ha pogut reproduir el so:", error);
   }
 }
 
@@ -43,21 +45,22 @@ async function loadPanels() {
     if (!Array.isArray(panels) || !panels.length ||
         panels.some((item) => !item || typeof item.pista !== "string" ||
           !item.pista.trim() || typeof item.panel !== "string" || !item.panel.trim())) {
-      throw new Error("Formato de paneles inválido");
+      throw new Error("Format dels taulers no vàlid");
     }
     state.panels = panels;
-    $("preset").replaceChildren(new Option("Elige una pista", ""));
+    $("preset").replaceChildren(new Option("Tria una pista", ""));
     panels.forEach((panel, index) => {
       $("preset").add(new Option(`${index + 1}. ${panel.pista}`, String(index)));
     });
     $("preset").disabled = false;
     $("load").disabled = false;
-    $("panel-help").textContent = "La solución permanece oculta hasta cargar el panel.";
+    $("random-panel").disabled = false;
+    $("panel-help").textContent = "La solució es manté oculta al tauler.";
   } catch (error) {
-    console.error("No se han podido cargar los paneles:", error);
-    $("preset").replaceChildren(new Option("No se han podido cargar los paneles", ""));
-    $("panel-help").textContent = "Comprueba paneles.json y recarga la página desde un servidor web.";
-    announce("No se han podido cargar los paneles.");
+    console.error("No s'han pogut carregar els taulers:", error);
+    $("preset").replaceChildren(new Option("No s'han pogut carregar els taulers", ""));
+    $("panel-help").textContent = "Comprova paneles.json i torna a carregar la pàgina des d'un servidor web.";
+    announce("No s'han pogut carregar els taulers.");
   }
 }
 
@@ -74,13 +77,13 @@ function renderPanel() {
       const revealed = state.revealed[index++];
       tile.className = `tile ${revealed ? "revealed" : "hidden"}`;
       tile.textContent = revealed ? character : "";
-      tile.setAttribute("aria-label", revealed ? character : "letra oculta");
+      tile.setAttribute("aria-label", revealed ? character : "lletra oculta");
       group.appendChild(tile);
     });
     index++;
     board.appendChild(group);
   });
-  $("usedletters").textContent = state.used.length ? state.used.join("  ") : "Aún no hay letras";
+  $("usedletters").textContent = state.used.length ? state.used.join("  ") : "Encara no hi ha lletres";
 }
 
 function stopTimer() {
@@ -95,47 +98,66 @@ function setTimer(seconds) {
 
 function startGame() {
   const selected = $("preset").value;
-  if (selected === "") return announce("Selecciona un panel antes de cargarlo.");
+  if (selected === "") return announce("Selecciona un tauler abans de carregar-lo.");
   const panel = state.panels[Number(selected)];
   state.phrase = panel.panel.trim().toUpperCase().normalize("NFC");
   state.revealed = crearPanel(state.phrase);
   state.used = [];
+  state.multiplier = 1;
+  $("multiplier").textContent = "×1";
   stopTimer();
   setTimer(state.final ? 15 : 30);
   $("cat").textContent = panel.pista;
+  try {
+    localStorage.setItem("ruleta.panel", JSON.stringify({
+      index: Number(selected),
+      revision: `${Date.now()}-${state.selectionRevision++}`
+    }));
+  } catch (error) {
+    console.warn("No s'ha pogut sincronitzar el tauler:", error);
+    $("sync-help").textContent = "No s'ha pogut sincronitzar el tauler. Tria el mateix número a la vista de presentador.";
+  }
   renderPanel();
-  announce("Panel preparado. ¡A jugar!");
+  announce("Tauler preparat. A jugar!");
+}
+
+function selectRandomPanel() {
+  if (!state.panels.length) return announce("No hi ha taulers disponibles.");
+  $("preset").value = String(Math.floor(Math.random() * state.panels.length));
+  startGame();
 }
 
 function reveal(event) {
   event.preventDefault();
-  if (!state.phrase) return announce("Carga un panel antes de revelar una letra.");
+  if (!state.phrase) return announce("Carrega un tauler abans de descobrir una lletra.");
   const value = $("letter").value.trim().toUpperCase().normalize("NFC");
-  if (!/^[A-ZÁÉÍÓÚÜÑ]$/.test(value)) return announce("Introduce una letra válida.");
+  if (Array.from(value).length !== 1 || !/^[A-ZÇÑ]$/.test(normalizarLetra(value))) return announce("Introdueix una lletra vàlida.");
   const letter = normalizarLetra(value);
-  if (state.used.includes(letter)) return announce(`La letra ${letter} ya se ha utilizado.`);
+  if (state.used.includes(letter)) return announce(`La lletra ${letter} ja s'ha utilitzat.`);
   state.used.push(letter);
   $("letter").value = "";
   const matches = revelarLetra(state.phrase, state.revealed, letter);
+  state.multiplier = multiplicadorConsonante(letter, matches, state.multiplier);
+  $("multiplier").textContent = `×${state.multiplier}`;
   renderPanel();
   playTone(matches > 0);
-  announce(matches ? `${letter}: ${matches} ${matches === 1 ? "aparición" : "apariciones"}.` : `La letra ${letter} no está en el panel.`);
+  announce(matches ? `${letter}: ${matches} ${matches === 1 ? "aparició" : "aparicions"}.` : `La lletra ${letter} no és al tauler.`);
 }
 
 function solve() {
-  if (!state.phrase) return announce("Carga un panel antes de resolverlo.");
+  if (!state.phrase) return announce("Carrega un tauler abans de resoldre'l.");
   state.revealed.fill(true);
   renderPanel();
   playTone(true);
-  announce("Panel resuelto.");
+  announce("Tauler resolt.");
 }
 
 function spinWheel() {
-  const values = [0, 50, 100, 150, 200, 250, 500, 750, 1000, "Quiebra", "Pierde turno"];
+  const values = [25, 50, 75, 100, 200, 1000, "Fallida", "Perd el torn"];
   const result = values[Math.floor(Math.random() * values.length)];
-  playTone(result !== "Quiebra");
-  announce(typeof result === "number" ? `La ruleta ha caído en ${result} €.` :
-    result === "Quiebra" ? "Quiebra. Ajusta el marcador manualmente." : "Pierde turno.");
+  playTone(result !== "Fallida");
+  announce(typeof result === "number" ? `La ruleta ha caigut en ${result} €.` :
+    result === "Fallida" ? "Fallida. Ajusta el marcador del jugador manualment." : "Perd el torn.");
 }
 
 function startTimer() {
@@ -143,12 +165,12 @@ function startTimer() {
   const duration = state.final ? 15 : 30;
   const end = Date.now() + duration * 1000;
   setTimer(duration);
-  announce(`Tiempo iniciado: ${duration} segundos.`);
+  announce(`Temps iniciat: ${duration} segons.`);
   state.countdown = setInterval(() => {
     setTimer(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
     if (state.timeLeft === 0) {
       stopTimer();
-      announce("Tiempo agotado.");
+      announce("S'ha acabat el temps.");
     }
   }, 200);
 }
@@ -159,7 +181,7 @@ function nextRound() {
   state.round++;
   setTimer(30);
   $("roundlabel").textContent = `Ronda ${state.round}`;
-  announce("Nueva ronda. Selecciona y carga un panel.");
+  announce("Nova ronda. Selecciona i carrega un tauler.");
 }
 
 function finalRound() {
@@ -167,14 +189,14 @@ function finalRound() {
   state.final = true;
   setTimer(15);
   $("roundlabel").textContent = "Gran final";
-  announce("Gran final preparada. El temporizador durará 15 segundos.");
+  announce("Gran final preparada. El temporitzador durarà 15 segons.");
 }
 
 function createScores() {
   const scores = $("scores");
-  for (let index = 0; index < 3; index++) {
+  for (let index = 0; index < 6; index++) {
     const block = document.createElement("div");
-    block.className = "score";
+    block.className = `score score-${index + 1}`;
     const label = document.createElement("label");
     label.textContent = `Jugador ${index + 1}`;
     label.htmlFor = `player-${index}`;
@@ -184,29 +206,64 @@ function createScores() {
     name.maxLength = 30;
     const amount = document.createElement("output");
     amount.textContent = "0 €";
-    amount.setAttribute("aria-label", `Puntuación del jugador ${index + 1}`);
+    amount.setAttribute("aria-label", `Puntuació del jugador ${index + 1}`);
     const controls = document.createElement("div");
     controls.className = "score-actions";
-    [-100, 100].forEach((change) => {
+    [25, 50, 75, 100, 200, 1000].forEach((value) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = `${change > 0 ? "+" : "−"}100`;
-      button.setAttribute("aria-label", `${change > 0 ? "Sumar" : "Restar"} 100 euros al jugador ${index + 1}`);
+      button.className = `amount amount-${value}`;
+      button.textContent = `+${value}`;
+      button.setAttribute("aria-label", `Suma ${value} euros multiplicats al jugador ${index + 1}`);
       button.addEventListener("click", () => {
-        state.scores[index] = Math.max(0, state.scores[index] + change);
+        const gained = value * state.multiplier;
+        state.scores[index] = sumarImporte(state.scores[index], value, state.multiplier);
         amount.textContent = `${state.scores[index]} €`;
+        announce(`Jugador ${index + 1}: +${gained} € (${value} × ${state.multiplier}).`);
       });
       controls.appendChild(button);
     });
-    block.append(label, name, amount, controls);
+    const actions = document.createElement("div");
+    actions.className = "score-adjustments";
+    [
+      { label: "Vocal −50 €", name: "Compra una vocal", update: comprarVocal },
+      { label: "Fallida", name: "Aplica una fallida", update: () => 0 }
+    ].forEach(({ label: text, name: actionName, update }) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.setAttribute("aria-label", `${actionName} al jugador ${index + 1}`);
+      button.addEventListener("click", () => {
+        const score = update(state.scores[index]);
+        if (score === null) return announce(`El jugador ${index + 1} necessita 50 € per comprar una vocal.`);
+        state.scores[index] = score;
+        amount.textContent = `${score} €`;
+        announce(`${actionName}: jugador ${index + 1}, ${score} €.`);
+      });
+      actions.appendChild(button);
+    });
+    block.append(label, name, amount, controls, actions);
     scores.appendChild(block);
   }
 }
 
+function updatePlayerCount() {
+  const count = Number($("player-count").value);
+  const scores = $("scores");
+  scores.style.setProperty("--player-count", count);
+  scores.dataset.players = String(count);
+  Array.from(scores.children).forEach((score, index) => {
+    score.hidden = index >= count;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   createScores();
+  updatePlayerCount();
   loadPanels();
   $("load").addEventListener("click", startGame);
+  $("random-panel").addEventListener("click", selectRandomPanel);
+  $("player-count").addEventListener("change", updatePlayerCount);
   $("letter-form").addEventListener("submit", reveal);
   $("solve").addEventListener("click", solve);
   $("spin").addEventListener("click", spinWheel);

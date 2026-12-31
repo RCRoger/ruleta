@@ -1,47 +1,402 @@
 [
-  { "pista": "VIDA DIARIA", "panel": "HE PERDIDO LAS LLAVES OTRA VEZ" },
-  { "pista": "VIDA DIARIA", "panel": "SE ME HA QUEMADO LA TOSTADA" },
-  { "pista": "VIDA DIARIA", "panel": "HE LLEGADO TARDE POR DORMIRME" },
-  { "pista": "VIDA DIARIA", "panel": "ME HE DEJADO EL MOVIL EN CASA" },
-  { "pista": "VIDA DIARIA", "panel": "HE OLVIDADO SACAR LA BASURA" },
-  { "pista": "VIDA DIARIA", "panel": "SE HA IDO LA LUZ DE GOLPE" },
-  { "pista": "VIDA DIARIA", "panel": "HE MOJADO TODO EL BAÑO" },
-  { "pista": "VIDA DIARIA", "panel": "SE ME HA CAIDO EL CAFE" },
-
-  { "pista": "COMIDA", "panel": "HE PREPARADO TORTILLA DE PATATAS" },
-  { "pista": "COMIDA", "panel": "SE HA QUEMADO LA PAELLA" },
-  { "pista": "COMIDA", "panel": "HE COCINADO CROQUETAS CASERAS" },
-  { "pista": "COMIDA", "panel": "ME HE COMIDO EL ULTIMO HELADO" },
-  { "pista": "COMIDA", "panel": "HE PEDIDO PIZZA PARA CENAR" },
-  { "pista": "COMIDA", "panel": "SE HA DERRAMADO LA SALSA" },
-  { "pista": "COMIDA", "panel": "HE HORNEADO UN POLLO ENTERO" },
-  { "pista": "COMIDA", "panel": "ME HE PASADO CON EL PICANTE" },
-
-  { "pista": "TRABAJO", "panel": "HE LLEGADO TARDE A LA REUNION" },
-  { "pista": "TRABAJO", "panel": "SE HA BLOQUEADO EL ORDENADOR" },
-  { "pista": "TRABAJO", "panel": "HE ENVIADO EL CORREO EQUIVOCADO" },
-  { "pista": "TRABAJO", "panel": "ME HAN CAMBIADO EL HORARIO" },
-  { "pista": "TRABAJO", "panel": "HE TERMINADO ANTES DE TIEMPO" },
-  { "pista": "TRABAJO", "panel": "SE HA BORRADO EL INFORME" },
-
-  { "pista": "TECNOLOGIA", "panel": "SE HA QUEDADO SIN BATERIA" },
-  { "pista": "TECNOLOGIA", "panel": "HE REINICIADO EL ROUTER" },
-  { "pista": "TECNOLOGIA", "panel": "NO ME FUNCIONA EL WIFI" },
-  { "pista": "TECNOLOGIA", "panel": "HE OLVIDADO LA CONTRASENA" },
-  { "pista": "TECNOLOGIA", "panel": "SE HA COLGADO LA TELE" },
-  { "pista": "TECNOLOGIA", "panel": "HE BORRADO LAS FOTOS" },
-
-  { "pista": "OCIO", "panel": "HE RESERVADO MESA PARA DOS" },
-  { "pista": "OCIO", "panel": "SE HA CANCELADO EL CONCIERTO" },
-  { "pista": "OCIO", "panel": "HE GANADO EN LA BOLERA" },
-  { "pista": "OCIO", "panel": "ME HE QUEDADO SIN ENTRADAS" },
-  { "pista": "OCIO", "panel": "HE VISTO UNA PELICULA MALISIMA" },
-  { "pista": "OCIO", "panel": "SE HA ALARGADO LA FIESTA" },
-
-  { "pista": "EXPRESIONES", "panel": "YA SALGO DE CASA" },
-  { "pista": "EXPRESIONES", "panel": "NO TARDO NADA" },
-  { "pista": "EXPRESIONES", "panel": "ESTOY DE CAMINO" },
-  { "pista": "EXPRESIONES", "panel": "MANANA EMPIEZO LA DIETA" },
-  { "pista": "EXPRESIONES", "panel": "TE LLAMO LUEGO" },
-  { "pista": "EXPRESIONES", "panel": "NOS VAMOS YA MISMO" }
+  {
+    "pista": "FRASE FETA",
+    "panel": "M'HE FICAT DE PEUS A LA GALLEDA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "NO EM FACIS TREURE FOC PELS QUEIXALS"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "AVUI ANEM TOTS DE BÒLIT"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "AQUESTA VEGADA HAS FET EL PRÉSSEC"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "TINC UN AS A LA MÀNIGA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "M'HA COSTAT DÉU I AJUDA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "NO HI FICIS CULLERADA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "HE PASSAT LA NIT EN BLANC"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "NO EN SÉ UN BORRALL, D'AQUEST TEMA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "M'HE QUEDAT A LA LLUNA DE VALÈNCIA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "NO CAL TIRAR LA CASA PER LA FINESTRA"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "HAS DE SABER REMENAR LES CIRERES"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "AIXÒ NO ÉS BUFAR I FER AMPOLLES"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "HAURÀS D'ANAR AMB PEUS DE PLOM"
+  },
+  {
+    "pista": "FRASE FETA",
+    "panel": "AQUESTA NOTÍCIA M'HA DEIXAT DE PEDRA"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "DE MICA EN MICA S'OMPLE LA PICA"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "QUI DIA PASSA, ANY EMPENY"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "NO DIGUIS BLAT FINS QUE NO SIGUI AL SAC I BEN LLIGAT"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "A CADA BUGADA ES PERD UN LLENÇOL"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "AL POT PETIT HI HA LA BONA CONFITURA"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "QUI TÉ BOCA S'EQUIVOCA"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "NO HI HA MAL QUE CENT ANYS DURI"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "QUI NO ARRISCA, NO PISCA"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "A L'ESTIU TOTA CUCA VIU"
+  },
+  {
+    "pista": "REFRANY",
+    "panel": "TAL FARÀS, TAL TROBARÀS"
+  },
+  {
+    "pista": "VEÏNS SOROLLOSOS",
+    "panel": "EL VEÍ HA TORNAT A POSAR LA TELEVISIÓ A TOT VOLUM"
+  },
+  {
+    "pista": "OBJECTES PERDUTS",
+    "panel": "HE TROBAT EL COMANDAMENT DINS LA NEVERA"
+  },
+  {
+    "pista": "UNA DUTXA IMPOSSIBLE",
+    "panel": "LA DUTXA S'HA QUEDAT SENSE AIGUA CALENTA"
+  },
+  {
+    "pista": "EL GAT HA FET DE LES SEVES",
+    "panel": "EL GAT HA TIRAT EL TEST JUST DESPRÉS DE REGAR-LO"
+  },
+  {
+    "pista": "MUNTAR MOBLES ÉS UN ART",
+    "panel": "HEM MUNTAT EL MOBLE I ENS HAN SOBRAT TRES CARGOLS"
+  },
+  {
+    "pista": "UN RENTAT ACCIDENTAT",
+    "panel": "LA RENTADORA HA FET UNA FESTA D'ESCUMA"
+  },
+  {
+    "pista": "CLAUS I PANY",
+    "panel": "HE TANCAT LA PORTA AMB LES CLAUS A DINS"
+  },
+  {
+    "pista": "QUI TRUCA A AQUESTES HORES?",
+    "panel": "EL TIMBRE NO PARA DE SONAR I NO ESPEREM NINGÚ"
+  },
+  {
+    "pista": "INSTRUCCIONS D’ÚS",
+    "panel": "HEM PERDUT EL MANUAL JUST ABANS DE MUNTAR-LO"
+  },
+  {
+    "pista": "OBRIR LA NEVERA I NO SABER QUÈ FER",
+    "panel": "LA NEVERA ESTÀ PLENA I NO HI HA RES PER SOPAR"
+  },
+  {
+    "pista": "L’ESMORZAR PERFECTE... O NO",
+    "panel": "EL PA S'HA TORRAT MÉS DEL COMPTE"
+  },
+  {
+    "pista": "UN ERROR DE CUINA",
+    "panel": "HE CONFÓS EL SUCRE AMB LA SAL"
+  },
+  {
+    "pista": "LA TRUITA VOLADORA",
+    "panel": "LA TRUITA HA ANAT A PARAR A TERRA"
+  },
+  {
+    "pista": "EL MISTERI DE L’OLI",
+    "panel": "JA NO QUEDA NI UNA GOTA D’OLI D’OLIVA"
+  },
+  {
+    "pista": "POSTRES AMB SORPRESA",
+    "panel": "EL PASTÍS HA QUEDAT MÉS PLA QUE LA SAFATA"
+  },
+  {
+    "pista": "UNA COMANDA MASSA GRAN",
+    "panel": "HEM DEMANAT MENJAR PER A QUATRE I SOM DOS"
+  },
+  {
+    "pista": "CAFÈ PER A TOTHOM",
+    "panel": "EL CAFÈ S'HA REFREDAT ESPERANT LA REUNIÓ"
+  },
+  {
+    "pista": "EL SOPAR NO POT ESPERAR",
+    "panel": "HE DEIXAT EL SOPAR AL FORN I M’HE OBLIDAT D’ELL"
+  },
+  {
+    "pista": "MENÚ DE SUPERVIVÈNCIA",
+    "panel": "AVUI HEM SOPAT PA AMB PA"
+  },
+  {
+    "pista": "RECEPTES DE FAMÍLIA",
+    "panel": "LA RECEPTA DE L'ÀVIA NO PORTAVA AQUEST INGREDIENT"
+  },
+  {
+    "pista": "FOTO DE FAMÍLIA",
+    "panel": "A LA FOTO FAMILIAR SEMPRE HI HA ALGÚ QUE PARPADEJA"
+  },
+  {
+    "pista": "LA TIETA MAI VE AMB LES MANS BUIDES",
+    "panel": "LA TIETA HA PORTAT MENJAR PER A TOT EL VEÏNAT"
+  },
+  {
+    "pista": "ACUDIT REPETIT",
+    "panel": "EL COSÍ HA TORNAT A EXPLICAR EL MATEIX ACUDIT"
+  },
+  {
+    "pista": "QUI PORTA LES POSTRES?",
+    "panel": "NINGÚ RECORDA QUI HAVIA DE PORTAR LES POSTRES"
+  },
+  {
+    "pista": "EL REI DE LES CARTES",
+    "panel": "L'AVI HA GUANYAT LA PARTIDA SENSE MIRAR LES CARTES"
+  },
+  {
+    "pista": "GRUPS DE MISSATGERIA",
+    "panel": "HEM FET UN GRUP DE WHATSAPP PER ORGANITZAR EL SOPAR"
+  },
+  {
+    "pista": "SOBRETAULA INTERMINABLE",
+    "panel": "LA CONVERSA S'HA ALLARGAT FINS A LA MATINADA"
+  },
+  {
+    "pista": "UNA TROBADA IMPREVISTA",
+    "panel": "M'HE TROBAT LA MARE A LA FILA DEL SUPERMERCAT"
+  },
+  {
+    "pista": "ARA NO, QUE HI HA PASTÍS",
+    "panel": "EL NADÓ S'HA ADORMIT JUST QUAN HA ARRIBAT EL PASTÍS"
+  },
+  {
+    "pista": "DECISIONS IMPOSSIBLES",
+    "panel": "ENS HEM REUNIT PER DECIDIR ON ANAR I NO HEM DECIDIT RES"
+  },
+  {
+    "pista": "AVUI COMENCEM TARD",
+    "panel": "LA REUNIÓ HA COMENÇAT AMB MITJA HORA DE RETARD"
+  },
+  {
+    "pista": "FALTA UNA SIGNATURA",
+    "panel": "HE ENVIAT EL DOCUMENT SENSE SIGNAR"
+  },
+  {
+    "pista": "AIXÒ SERÀ UN MOMENT",
+    "panel": "EL CAP HA DIT QUE NOMÉS SERAN CINC MINUTS"
+  },
+  {
+    "pista": "PRESENTACIÓ SORPRESA",
+    "panel": "M'HA TOCAT FER LA PRESENTACIÓ SENSE PROJECTOR"
+  },
+  {
+    "pista": "JUST QUAN PLEGAVA...",
+    "panel": "HE APAGAT L'ORDINADOR I HA ENTRAT UNA TRUCADA URGENT"
+  },
+  {
+    "pista": "DESTINATARI EQUIVOCAT",
+    "panel": "EL CORREU ERA PER A UNA ALTRA PERSONA"
+  },
+  {
+    "pista": "REUNIÓ SOBRE REUNIONS",
+    "panel": "HEM CONVOCAT UNA REUNIÓ PER PREPARAR UNA ALTRA REUNIÓ"
+  },
+  {
+    "pista": "DATA LÍMIT",
+    "panel": "EL TERMINI D'ENTREGA ERA AHIR"
+  },
+  {
+    "pista": "SENSE CAFÈ NO SOC PERSONA",
+    "panel": "AVUI EL CAFÈ ÉS L'ÚNIC QUE EM MANTÉ DESPERT"
+  },
+  {
+    "pista": "EL PORTÀTIL NO HI ÉS",
+    "panel": "HE OBLIDAT EL PORTÀTIL A CASA"
+  },
+  {
+    "pista": "GPS DESPISTAT",
+    "panel": "EL GPS ENS HA FET ACABAR EN UN CAMÍ DE CABRES"
+  },
+  {
+    "pista": "PERDRE EL TRANSPORT",
+    "panel": "HEM PERDUT EL TREN PER UN MINUT"
+  },
+  {
+    "pista": "EL COTXE NO VOL",
+    "panel": "EL COTXE NO ARRANCA JUST AVUI"
+  },
+  {
+    "pista": "ON HEM APARCAT?",
+    "panel": "NO RECORDO A QUINA PLANTA HEM DEIXAT EL COTXE"
+  },
+  {
+    "pista": "UN TAXI AMB PRESSA",
+    "panel": "EL TAXI HA PASSAT DE LLARG I NO ENS HA VIST"
+  },
+  {
+    "pista": "EQUIPATGE INTERCANVIAT",
+    "panel": "HEM ARRIBAT A L'AEROPORT AMB LA MALETA EQUIVOCADA"
+  },
+  {
+    "pista": "MALETES I MALETERS",
+    "panel": "LA MALETA NO CAP AL MALETER"
+  },
+  {
+    "pista": "AEROPORTS I RETARDS",
+    "panel": "LA PORTA D’EMBARCAMENT ÉS A L’ALTRE EXTREM DE LA TERMINAL"
+  },
+  {
+    "pista": "ADREÇA EQUIVOCADA",
+    "panel": "ENS HEM PERDUT BUSCANT L'APARTAMENT"
+  },
+  {
+    "pista": "FER CUA PER NO RES",
+    "panel": "HEM FET MITJA HORA DE CUA PER COMPRAR UNA AMPOLLA D'AIGUA"
+  },
+  {
+    "pista": "UNA DATA EQUIVOCADA",
+    "panel": "HEM COMPRAT ENTRADES PER AL DIA EQUIVOCAT"
+  },
+  {
+    "pista": "UN FINAL INCOMPRENSIBLE",
+    "panel": "LA PEL·LÍCULA HA ACABAT I ENCARA NO ENTENC EL FINAL"
+  },
+  {
+    "pista": "UNA COMPRA IMPREVISTA",
+    "panel": "HEM SORTIT A FER UN PASSEIG I HEM TORNAT AMB UN SOFÀ"
+  },
+  {
+    "pista": "CANVI DE PLANS",
+    "panel": "EL CONCERT S'HA AJORNAT JUST QUAN JA ÉREM A LA PORTA"
+  },
+  {
+    "pista": "QUAN LA SÈRIE T’ATRAPA",
+    "panel": "NOMÉS VOLIA MIRAR UN CAPÍTOL MÉS"
+  },
+  {
+    "pista": "ENS HEM DEIXAT L’EQUIP",
+    "panel": "HEM RESERVAT PISTA I ENS HEM OBLIDAT LES RAQUETES"
+  },
+  {
+    "pista": "EXCURSIÓ SENSE PREMI",
+    "panel": "HEM ANAT A BUSCAR BOLETS I HEM TORNAT AMB UN CISTELL BUIT"
+  },
+  {
+    "pista": "JOCS DE TAULA",
+    "panel": "HEM SORTIT A COMPRAR EL PA I HEM TORNAT AMB UN SOFÀ"
+  },
+  {
+    "pista": "UNA BONA MIGDIADA",
+    "panel": "M'HE ADORMIT AL CINEMA ABANS DEL PRIMER GIR ARGUMENTAL"
+  },
+  {
+    "pista": "CONCURS AMB SORT",
+    "panel": "HEM GUANYAT EL CONCURS SENSE SABER QUÈ ENS PREGUNTAVEN"
+  },
+  {
+    "pista": "UN ACCIDENT AQUÀTIC",
+    "panel": "EL MÒBIL HA CAIGUT JUST DINS DEL GOT D'AIGUA"
+  },
+  {
+    "pista": "CONTRASENYES I MEMÒRIA",
+    "panel": "HE OBLIDAT EL PIN TRES VEGADES SEGUIDES"
+  },
+  {
+    "pista": "MICRÒFON OBERT",
+    "panel": "LA VIDEOTRUCADA HA COMENÇAT AMB EL MICRO OBERT"
+  },
+  {
+    "pista": "INTERNET VA COM VOL",
+    "panel": "EL WIFI FUNCIONA PERFECTAMENT A CASA DEL VEÍ"
+  },
+  {
+    "pista": "ACTUALITZACIÓ SORPRESA",
+    "panel": "HE ACTUALITZAT EL TELÈFON I ARA NO TROBO RES"
+  },
+  {
+    "pista": "EL MISSATGE JA NO HI ÉS",
+    "panel": "HE ESBORRAT EL MISSATGE ABANS QUE EL POGUESSIN LLEGIR"
+  },
+  {
+    "pista": "TECNOLOGIA REBEL",
+    "panel": "LA IMPRESSORA HA DECIDIT NO TREBALLAR AVUI"
+  },
+  {
+    "pista": "PUBLICITAT PERSONALITZADA",
+    "panel": "EL MÒBIL M'HA ESCOLTAT I ARA M'ENSENYA ANUNCIS"
+  },
+  {
+    "pista": "AURICULARS CREUATS",
+    "panel": "HE CONNECTAT ELS AURICULARS A L'ORDINADOR EQUIVOCAT"
+  },
+  {
+    "pista": "CALENDARI EQUIVOCAT",
+    "panel": "EL DESPERTADOR HA SONAT EN UN DIA FESTIU"
+  },
+  {
+    "pista": "UN REGAL INESPERAT",
+    "panel": "EL REGAL ERA JUST EL QUE NO VOLIA"
+  },
+  {
+    "pista": "BUTXAQUES AMB SORPRESES",
+    "panel": "HE TROBAT UN BITLLET A LA BUTXACA D'UNA JAQUETA VELLA"
+  },
+  {
+    "pista": "EL TEMPS FA EL QUE VOL",
+    "panel": "HEM OBERT EL PARAIGUA I HA SORTIT EL SOL"
+  },
+  {
+    "pista": "EL GOS ÉS MASSA ESPAVILAT",
+    "panel": "EL GOS HA APRÈS A OBRIR LA PORTA DEL REBOST"
+  },
+  {
+    "pista": "UN DIA RODÓ... O NO",
+    "panel": "AVUI TOT EM SURT DEL REVÉS"
+  }
 ]

@@ -1,63 +1,74 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b45">
-  <title>La ruleta de la suerte</title>
+  <title>La ruleta de la sort</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script defer src="game-logic.js"></script>
   <script defer src="ruleta_suerte_panel.js"></script>
 </head>
-<body>
+<body class="game-page">
   <header class="masthead">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>La ruleta <small>de la suerte</small></span></a>
-    <span class="live"><span aria-hidden="true">●</span> En juego</span>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>La ruleta <small>de la sort</small></span></a>
+    <span class="live"><span aria-hidden="true">●</span> En joc</span>
   </header>
   <main class="layout">
     <section class="stage" aria-labelledby="stage-title">
+      <h1 id="stage-title" class="visually-hidden">La ruleta de la sort</h1>
       <div class="stage-top">
-        <div><p class="eyebrow">El panel</p><h1 id="stage-title">Es hora de jugar</h1></div>
         <span class="round" id="roundlabel">Ronda 1</span>
       </div>
       <div class="board-shell">
-        <div class="board-caption"><span>Pista</span><strong id="cat">Elige un panel para empezar</strong></div>
-        <div id="panel" class="board" aria-label="Panel de juego"><p class="board-empty">La próxima frase te espera aquí.</p></div>
+        <div class="board-caption"><span>Pista</span><strong id="cat">Tria un tauler per començar</strong></div>
+        <div id="panel" class="board" aria-label="Tauler de joc"><p class="board-empty">La propera frase t'espera aquí.</p></div>
       </div>
       <div class="stage-bottom">
-        <div class="used-block"><span class="field-caption">Letras utilizadas</span><p id="usedletters">Aún no hay letras</p></div>
-        <div class="clock"><span class="field-caption">Tiempo</span><strong id="timer" aria-label="Tiempo restante">30</strong><span>seg</span></div>
+        <div class="used-block"><span class="field-caption">Lletres utilitzades</span><p id="usedletters">Encara no hi ha lletres</p></div>
+        <div class="clock"><span class="field-caption">Temps</span><strong id="timer" aria-label="Temps restant">30</strong><span>seg</span></div>
       </div>
-      <div class="result" id="result" role="status" aria-live="polite">Prepara el panel y comienza la partida.</div>
+      <div class="result" id="result" role="status" aria-live="polite">Prepara el tauler i comença la partida.</div>
       <section class="scoreboard" aria-labelledby="scores-title">
-        <div class="section-heading"><div><p class="eyebrow">La partida</p><h2 id="scores-title">Marcador</h2></div><p>Los puntos se ajustan manualmente.</p></div>
+        <div class="section-heading">
+          <h2 id="scores-title">Marcador</h2>
+          <p>Multiplicador: <strong id="multiplier" aria-live="polite">×1</strong></p>
+          <label for="player-count">Jugadors</label>
+          <select id="player-count">
+            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          </select>
+        </div>
         <div id="scores" class="scores"></div>
       </section>
     </section>
     <aside class="control" aria-labelledby="controls-title">
-      <div class="control-header"><p class="eyebrow">Mesa de control</p><h2 id="controls-title">Dirige el juego</h2><p>Todo listo para dar comienzo.</p></div>
+      <div class="control-header"><h2 id="controls-title">Control del joc</h2></div>
       <div class="control-section">
-        <label for="preset">Selecciona un panel</label>
-        <select id="preset" disabled><option value="">Cargando paneles…</option></select>
-        <p id="panel-help" class="help">La solución permanece oculta hasta cargar el panel.</p>
-        <button id="load" class="button button-primary" type="button" disabled>Cargar panel <span aria-hidden="true">✦</span></button>
+        <label for="preset">Selecciona un tauler</label>
+        <select id="preset" disabled><option value="">S'estan carregant els taulers…</option></select>
+        <p id="panel-help" class="help">La solució es manté oculta al tauler.</p>
+        <button id="load" class="button button-primary" type="button" disabled>Carrega el tauler <span aria-hidden="true">✦</span></button>
+        <button id="random-panel" class="button button-outline" type="button" disabled>Tauler aleatori</button>
+        <a class="presenter-link" href="presentador.html" target="_blank" rel="noopener">Obre la vista de presentador en una pestanya nova</a>
+        <p id="sync-help" class="help">Comparteix només la pestanya del joc, no tota la pantalla.</p>
       </div>
       <div class="control-section">
-        <label for="letter">Descubrir una letra</label>
+        <label for="letter">Descobreix una lletra</label>
         <form id="letter-form" class="letter-form">
           <input id="letter" maxlength="1" autocomplete="off" placeholder="A" aria-describedby="letter-help">
-          <button class="button button-light" type="submit">Revelar</button>
+          <button class="button button-light" type="submit">Descobreix</button>
         </form>
-        <p id="letter-help" class="help">Las vocales incluyen sus variantes acentuadas.</p>
-        <button id="solve" class="button button-outline" type="button">Resolver panel</button>
+        <p id="letter-help" class="help">Les vocals inclouen les variants accentuades. La C i la Ç són diferents.</p>
+        <button id="solve" class="button button-outline" type="button">Resol el tauler</button>
       </div>
       <div class="control-section">
-        <span class="field-caption">Acciones de partida</span>
+        <span class="field-caption">Accions de la partida</span>
         <div class="actions">
-          <button id="spin" class="button button-gold" type="button">Girar ruleta</button>
-          <button id="start-timer" class="button button-light" type="button">Iniciar tiempo</button>
-          <button id="next-round" class="button button-outline" type="button">Siguiente ronda</button>
+          <button id="spin" class="button button-gold" type="button">Gira la ruleta</button>
+          <button id="start-timer" class="button button-light" type="button">Inicia el temps</button>
+          <button id="next-round" class="button button-outline" type="button">Ronda següent</button>
           <button id="final-round" class="button button-outline" type="button">Gran final</button>
         </div>
       </div>
