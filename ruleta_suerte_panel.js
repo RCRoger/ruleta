@@ -15,6 +15,26 @@ const state = {
 const $ = (id) => document.getElementById(id);
 const announce = (message) => { $("result").textContent = message; };
 
+function playTone(success) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    const audio = new Audio();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.frequency.value = success ? 880 : 180;
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    gain.gain.setValueAtTime(0.1, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.2);
+    oscillator.onended = () => { audio.close(); };
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.2);
+  } catch (error) {
+    console.warn("No se ha podido reproducir el sonido:", error);
+  }
+}
+
 async function loadPanels() {
   try {
     const response = await fetch("paneles.json");
@@ -98,6 +118,7 @@ function reveal(event) {
   $("letter").value = "";
   const matches = revelarLetra(state.phrase, state.revealed, letter);
   renderPanel();
+  playTone(matches > 0);
   announce(matches ? `${letter}: ${matches} ${matches === 1 ? "aparición" : "apariciones"}.` : `La letra ${letter} no está en el panel.`);
 }
 
@@ -105,12 +126,14 @@ function solve() {
   if (!state.phrase) return announce("Carga un panel antes de resolverlo.");
   state.revealed.fill(true);
   renderPanel();
+  playTone(true);
   announce("Panel resuelto.");
 }
 
 function spinWheel() {
   const values = [0, 50, 100, 150, 200, 250, 500, 750, 1000, "Quiebra", "Pierde turno"];
   const result = values[Math.floor(Math.random() * values.length)];
+  playTone(result !== "Quiebra");
   announce(typeof result === "number" ? `La ruleta ha caído en ${result} €.` :
     result === "Quiebra" ? "Quiebra. Ajusta el marcador manualmente." : "Pierde turno.");
 }
