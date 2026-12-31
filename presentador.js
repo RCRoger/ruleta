@@ -13,7 +13,13 @@ function showPanel(index, automatic) {
 }
 
 function syncPanel(value) {
-  if (!value) return;
+  if (!value) {
+    preset.value = "";
+    document.getElementById("presenter-category").textContent = "Encara no s'ha triat cap tauler";
+    document.getElementById("presenter-answer").textContent = "Selecciona un tauler per veure'n la solució.";
+    status.textContent = "Tria un tauler o carrega'l des del joc.";
+    return;
+  }
   try {
     const saved = JSON.parse(value);
     if (!saved || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= panels.length) {

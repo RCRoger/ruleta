@@ -2,10 +2,13 @@
 
 const state = {
   panels: [],
+  panelIndex: null,
   phrase: "",
   revealed: [],
   used: [],
   scores: [0, 0, 0, 0, 0, 0],
+  globalScores: [0, 0, 0, 0, 0, 0],
+  solved: false,
   multiplier: 1,
   selectionRevision: 0,
   round: 1,
@@ -16,6 +19,107 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 const announce = (message) => { $("result").textContent = message; };
+const scoreCards = [];
+const gameStorageKey = "ruleta.partida.v1";
+let storageReady = false;
+
+function storageWarning(message, error) {
+  console.warn(message, error);
+  $("storage-help").textContent = message;
+}
+
+function saveGame() {
+  if (!storageReady) return;
+  const saved = {
+    version: 1, panelIndex: state.panelIndex, phrase: state.phrase,
+    revealed: state.revealed, used: state.used, scores: state.scores,
+    globalScores: state.globalScores, solved: state.solved,
+    multiplier: state.multiplier, round: state.round, final: state.final,
+    timeLeft: state.timeLeft, playerCount: Number($("player-count").value),
+    names: scoreCards.map(({ name }) => name.value)
+  };
+  try {
+    localStorage.setItem(gameStorageKey, JSON.stringify(saved));
+    $("storage-help").textContent = "";
+  } catch (error) {
+    storageWarning("No s'ha pogut desar la partida en aquest navegador.", error);
+  }
+}
+
+function syncPresenter(index) {
+  try {
+    if (index === null) localStorage.removeItem("ruleta.panel");
+    else localStorage.setItem("ruleta.panel", JSON.stringify({
+      index, revision: `${Date.now()}-${state.selectionRevision++}`
+    }));
+  } catch (error) {
+    console.warn("No s'ha pogut sincronitzar el tauler:", error);
+    $("sync-help").textContent = "No s'ha pogut sincronitzar el tauler. Tria el mateix número a la vista de presentador.";
+  }
+}
+
+function restoreGame() {
+  let saved;
+  try {
+    const raw = localStorage.getItem(gameStorageKey);
+    if (raw === null) {
+      storageReady = true;
+      return;
+    }
+    saved = JSON.parse(raw);
+    const amounts = (values) => Array.isArray(values) && values.length === 6 &&
+      values.every((value) => Number.isSafeInteger(value) && value >= 0);
+    const indexValid = saved && (saved.panelIndex === null ||
+      (Number.isInteger(saved.panelIndex) && saved.panelIndex >= 0 && saved.panelIndex < state.panels.length));
+    const phrase = indexValid && saved.panelIndex !== null
+      ? state.panels[saved.panelIndex].panel.trim().toUpperCase().normalize("NFC") : "";
+    if (!saved || saved.version !== 1 || !indexValid || saved.phrase !== phrase ||
+        !Array.isArray(saved.revealed) || saved.revealed.length !== Array.from(phrase).length ||
+        !saved.revealed.every((value) => typeof value === "boolean") ||
+        !Array.isArray(saved.used) || !saved.used.every((value) => typeof value === "string" && Array.from(value).length === 1) ||
+        !amounts(saved.scores) || !amounts(saved.globalScores) ||
+        typeof saved.solved !== "boolean" || (saved.solved && (!phrase || !saved.revealed.every(Boolean))) ||
+        !Number.isSafeInteger(saved.multiplier) || saved.multiplier < 1 ||
+        !Number.isSafeInteger(saved.round) || saved.round < 1 || typeof saved.final !== "boolean" ||
+        !Number.isInteger(saved.timeLeft) || saved.timeLeft < 0 || saved.timeLeft > 30 ||
+        !Number.isInteger(saved.playerCount) || saved.playerCount < 1 || saved.playerCount > 6 ||
+        !Array.isArray(saved.names) || saved.names.length !== 6 ||
+        !saved.names.every((name) => typeof name === "string" && name.length <= 30)) {
+      throw new Error("Dades de partida incompatibles o incompletes");
+    }
+  } catch (error) {
+    storageWarning("No s'ha pogut recuperar la partida. Reinicia-la per començar-ne una de nova.", error);
+    return;
+  }
+  Object.assign(state, {
+    panelIndex: saved.panelIndex, phrase: saved.phrase, revealed: saved.revealed,
+    used: saved.used, scores: saved.scores, globalScores: saved.globalScores,
+    solved: saved.solved, multiplier: saved.multiplier, round: saved.round,
+    final: saved.final, timeLeft: saved.timeLeft
+  });
+  scoreCards.forEach(({ name }, index) => { name.value = saved.names[index]; });
+  $("player-count").value = String(saved.playerCount);
+  $("preset").value = saved.panelIndex === null ? "" : String(saved.panelIndex);
+  $("cat").textContent = saved.panelIndex === null ? "Tria un tauler per començar" : state.panels[saved.panelIndex].pista;
+  $("multiplier").textContent = `×${state.multiplier}`;
+  $("roundlabel").textContent = state.final ? "Gran final" : `Ronda ${state.round}`;
+  setTimer(state.timeLeft);
+  updatePlayerCount();
+  if (state.phrase) renderPanel();
+  renderScores();
+  syncPresenter(saved.panelIndex);
+  storageReady = true;
+  announce("Partida recuperada. El temporitzador està aturat.");
+}
+
+function renderScores() {
+  scoreCards.forEach(({ amount, total, buttons, solveButton }, index) => {
+    amount.textContent = `Tauler: ${state.scores[index]} €`;
+    total.textContent = `Global: ${state.globalScores[index]} €`;
+    buttons.forEach((button) => { button.disabled = state.solved; });
+    solveButton.disabled = state.solved || !state.phrase;
+  });
+}
 
 function playTone(success) {
   const Audio = window.AudioContext || window.webkitAudioContext;
@@ -56,6 +160,7 @@ async function loadPanels() {
     $("load").disabled = false;
     $("random-panel").disabled = false;
     $("panel-help").textContent = "La solució es manté oculta al tauler.";
+    restoreGame();
   } catch (error) {
     console.error("No s'han pogut carregar els taulers:", error);
     $("preset").replaceChildren(new Option("No s'han pogut carregar els taulers", ""));
@@ -100,24 +205,21 @@ function startGame() {
   const selected = $("preset").value;
   if (selected === "") return announce("Selecciona un tauler abans de carregar-lo.");
   const panel = state.panels[Number(selected)];
+  state.panelIndex = Number(selected);
   state.phrase = panel.panel.trim().toUpperCase().normalize("NFC");
   state.revealed = crearPanel(state.phrase);
   state.used = [];
+  state.scores.fill(0);
+  state.solved = false;
   state.multiplier = 1;
   $("multiplier").textContent = "×1";
   stopTimer();
   setTimer(state.final ? 15 : 30);
   $("cat").textContent = panel.pista;
-  try {
-    localStorage.setItem("ruleta.panel", JSON.stringify({
-      index: Number(selected),
-      revision: `${Date.now()}-${state.selectionRevision++}`
-    }));
-  } catch (error) {
-    console.warn("No s'ha pogut sincronitzar el tauler:", error);
-    $("sync-help").textContent = "No s'ha pogut sincronitzar el tauler. Tria el mateix número a la vista de presentador.";
-  }
+  syncPresenter(state.panelIndex);
   renderPanel();
+  renderScores();
+  saveGame();
   announce("Tauler preparat. A jugar!");
 }
 
@@ -130,6 +232,7 @@ function selectRandomPanel() {
 function reveal(event) {
   event.preventDefault();
   if (!state.phrase) return announce("Carrega un tauler abans de descobrir una lletra.");
+  if (state.solved) return announce("Aquest tauler ja està resolt.");
   const value = $("letter").value.trim().toUpperCase().normalize("NFC");
   if (Array.from(value).length !== 1 || !/^[A-ZÇÑ]$/.test(normalizarLetra(value))) return announce("Introdueix una lletra vàlida.");
   const letter = normalizarLetra(value);
@@ -140,16 +243,24 @@ function reveal(event) {
   state.multiplier = multiplicadorConsonante(letter, matches, state.multiplier);
   $("multiplier").textContent = `×${state.multiplier}`;
   renderPanel();
+  saveGame();
   playTone(matches > 0);
   announce(matches ? `${letter}: ${matches} ${matches === 1 ? "aparició" : "aparicions"}.` : `La lletra ${letter} no és al tauler.`);
 }
 
-function solve() {
+function solve(index) {
   if (!state.phrase) return announce("Carrega un tauler abans de resoldre'l.");
+  if (state.solved) return announce("Aquest tauler ja està resolt.");
+  if (!Number.isInteger(index) || index < 0 || index >= state.scores.length) return;
+  state.globalScores[index] += state.scores[index];
+  state.solved = true;
+  stopTimer();
   state.revealed.fill(true);
   renderPanel();
+  renderScores();
+  saveGame();
   playTone(true);
-  announce("Tauler resolt.");
+  announce(`Jugador ${index + 1} ha resolt el tauler i suma ${state.scores[index]} € al global.`);
 }
 
 function spinWheel() {
@@ -163,11 +274,16 @@ function spinWheel() {
 function startTimer() {
   stopTimer();
   const duration = state.final ? 15 : 30;
-  const end = Date.now() + duration * 1000;
-  setTimer(duration);
-  announce(`Temps iniciat: ${duration} segons.`);
+  if (state.timeLeft === 0) setTimer(duration);
+  const end = Date.now() + state.timeLeft * 1000;
+  announce(`Temps iniciat: ${state.timeLeft} segons.`);
+  saveGame();
   state.countdown = setInterval(() => {
-    setTimer(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
+    const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (remaining !== state.timeLeft) {
+      setTimer(remaining);
+      saveGame();
+    }
     if (state.timeLeft === 0) {
       stopTimer();
       announce("S'ha acabat el temps.");
@@ -181,6 +297,7 @@ function nextRound() {
   state.round++;
   setTimer(30);
   $("roundlabel").textContent = `Ronda ${state.round}`;
+  saveGame();
   announce("Nova ronda. Selecciona i carrega un tauler.");
 }
 
@@ -189,6 +306,7 @@ function finalRound() {
   state.final = true;
   setTimer(15);
   $("roundlabel").textContent = "Gran final";
+  saveGame();
   announce("Gran final preparada. El temporitzador durarà 15 segons.");
 }
 
@@ -204,11 +322,13 @@ function createScores() {
     name.id = label.htmlFor;
     name.value = `Jugador ${index + 1}`;
     name.maxLength = 30;
+    name.addEventListener("input", saveGame);
     const amount = document.createElement("output");
     amount.textContent = "0 €";
     amount.setAttribute("aria-label", `Puntuació del jugador ${index + 1}`);
     const controls = document.createElement("div");
     controls.className = "score-actions";
+    const buttons = [];
     [25, 50, 75, 100, 200, 1000].forEach((value) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -216,12 +336,15 @@ function createScores() {
       button.textContent = `+${value}`;
       button.setAttribute("aria-label", `Suma ${value} euros multiplicats al jugador ${index + 1}`);
       button.addEventListener("click", () => {
+        if (state.solved) return;
         const gained = value * state.multiplier;
         state.scores[index] = sumarImporte(state.scores[index], value, state.multiplier);
-        amount.textContent = `${state.scores[index]} €`;
+        renderScores();
+        saveGame();
         announce(`Jugador ${index + 1}: +${gained} € (${value} × ${state.multiplier}).`);
       });
       controls.appendChild(button);
+      buttons.push(button);
     });
     const actions = document.createElement("div");
     actions.className = "score-adjustments";
@@ -234,17 +357,30 @@ function createScores() {
       button.textContent = text;
       button.setAttribute("aria-label", `${actionName} al jugador ${index + 1}`);
       button.addEventListener("click", () => {
+        if (state.solved) return;
         const score = update(state.scores[index]);
         if (score === null) return announce(`El jugador ${index + 1} necessita 50 € per comprar una vocal.`);
         state.scores[index] = score;
-        amount.textContent = `${score} €`;
+        renderScores();
+        saveGame();
         announce(`${actionName}: jugador ${index + 1}, ${score} €.`);
       });
       actions.appendChild(button);
+      buttons.push(button);
     });
-    block.append(label, name, amount, controls, actions);
+    const total = document.createElement("output");
+    total.setAttribute("aria-label", `Puntuació global del jugador ${index + 1}`);
+    const solveButton = document.createElement("button");
+    solveButton.type = "button";
+    solveButton.className = "score-solve";
+    solveButton.textContent = "Ha resolt";
+    solveButton.setAttribute("aria-label", `El jugador ${index + 1} ha resolt el tauler`);
+    solveButton.addEventListener("click", () => solve(index));
+    block.append(label, name, amount, controls, actions, total, solveButton);
     scores.appendChild(block);
+    scoreCards.push({ name, amount, total, buttons, solveButton });
   }
+  renderScores();
 }
 
 function updatePlayerCount() {
@@ -255,6 +391,31 @@ function updatePlayerCount() {
   Array.from(scores.children).forEach((score, index) => {
     score.hidden = index >= count;
   });
+  saveGame();
+}
+
+function resetGame() {
+  if (!window.confirm("Vols reiniciar la partida i esborrar totes les puntuacions?")) return;
+  stopTimer();
+  Object.assign(state, {
+    panelIndex: null, phrase: "", revealed: [], used: [], scores: [0, 0, 0, 0, 0, 0],
+    globalScores: [0, 0, 0, 0, 0, 0], solved: false, multiplier: 1, round: 1, final: false
+  });
+  $("preset").value = "";
+  $("cat").textContent = "Tria un tauler per començar";
+  const empty = document.createElement("p");
+  empty.className = "board-empty";
+  empty.textContent = "La propera frase t'espera aquí.";
+  $("panel").replaceChildren(empty);
+  $("usedletters").textContent = "Encara no hi ha lletres";
+  $("roundlabel").textContent = "Ronda 1";
+  $("multiplier").textContent = "×1";
+  setTimer(30);
+  renderScores();
+  syncPresenter(null);
+  storageReady = true;
+  saveGame();
+  announce("Partida reiniciada.");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -265,9 +426,9 @@ document.addEventListener("DOMContentLoaded", () => {
   $("random-panel").addEventListener("click", selectRandomPanel);
   $("player-count").addEventListener("change", updatePlayerCount);
   $("letter-form").addEventListener("submit", reveal);
-  $("solve").addEventListener("click", solve);
   $("spin").addEventListener("click", spinWheel);
   $("start-timer").addEventListener("click", startTimer);
   $("next-round").addEventListener("click", nextRound);
   $("final-round").addEventListener("click", finalRound);
+  $("reset-game").addEventListener("click", resetGame);
 });

@@ -10,6 +10,10 @@ En descobrir una consonant, el multiplicador passa al nombre d'aparicions. Si no
 
 Pots carregar un tauler aleatori i triar entre un i sis jugadors. En reduir el nombre de jugadors, els noms i punts ocults es conserven fins que es tornen a mostrar.
 
+Cada jugador té un saldo del **tauler** i un total **global**. Prem «Ha resolt» al jugador guanyador: només el seu saldo del tauler se suma al seu global, una sola vegada. Els saldos del tauler es mantenen visibles fins que se'n carrega un altre; en carregar-ne un, es descarten els saldos anteriors encara que ningú no l'hagi resolt. La fallida i la compra de vocals no afecten el global.
+
+La partida es desa en aquest navegador i es recupera en recarregar la pàgina, amb el temporitzador aturat; «Inicia el temps» reprèn el temps restant. L'emmagatzematge és local a aquest navegador i origen, no es comparteix entre dispositius i es pot perdre si s'esborren les dades del lloc. «Reinicia la partida» demana confirmació i esborra els punts i el progrés, però conserva els noms i el nombre de jugadors. Si el navegador no permet desar o recuperar la partida, el joc ho indica.
+
 ## Vista de presentador
 
 Obre «Vista de presentador» en una pestanya separada per veure la solució. En el mateix navegador, la vista segueix el tauler carregat al joc. En un altre dispositiu, obre `presentador.html` i selecciona el mateix número de tauler manualment; tots dos dispositius han de fer servir els mateixos taulers.

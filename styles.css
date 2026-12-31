@@ -161,6 +161,9 @@ h2 { font-size: 28px; margin-bottom: 0; }
 .game-page .score label { margin-bottom: 2px; }
 .game-page .score input { padding: 2px 0 4px; font-size: 13px; }
 .game-page .score output { padding: 4px 0; font-size: 20px; }
+.game-page .score output { font-size: 15px; font-family: inherit; font-weight: bold; font-variant-numeric: tabular-nums; }
+.score-solve { width: 100%; min-height: 30px; padding: 4px; background: var(--gold); color: #152349; border: 1px solid #e4c479; border-radius: 4px; font-weight: bold; }
+.score button:disabled { opacity: .55; cursor: not-allowed; }
 .game-page .score-actions { gap: 4px; }
 .game-page .score-actions button, .game-page .score-adjustments button { min-height: 30px; padding: 4px 2px; font-size: 12px; }
 .game-page .score-adjustments { gap: 4px; margin-top: 4px; }
@@ -190,5 +193,5 @@ h2 { font-size: 28px; margin-bottom: 0; }
   .game-page .control { padding: 18px; }
 }
 @media (pointer: coarse) {
-  .game-page .score-actions button, .game-page .score-adjustments button { min-height: 40px; }
+  .game-page .score-actions button, .game-page .score-adjustments button, .game-page .score-solve { min-height: 40px; }
 }
